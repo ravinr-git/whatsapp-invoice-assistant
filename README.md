@@ -4,9 +4,10 @@ An AI assistant that reads invoices, checks them, logs them in a Google Sheet, a
 
 Built with n8n, Google Drive, Google Sheets, WhatsApp Cloud API and OpenRouter.
 
-[![Five screens from the demo video](docs/preview.jpg)](docs/demo.mp4)
+![Five screens from the demo video](docs/preview.jpg)
 
-**[Watch the 52-second demo](docs/demo.mp4)**
+**Watch the 52-second demo:**
+
 https://github.com/user-attachments/assets/83d2be43-c329-4a70-8102-65ae094d7c36
 
 ## How it started
