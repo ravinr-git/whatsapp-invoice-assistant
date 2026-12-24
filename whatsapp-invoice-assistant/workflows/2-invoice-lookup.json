@@ -1,0 +1,108 @@
+{
+  "name": "Invoice Lookup",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "status"
+            },
+            {
+              "name": "vendor"
+            },
+            {
+              "name": "invoice_number"
+            },
+            {
+              "name": "date_type"
+            },
+            {
+              "name": "date_from"
+            },
+            {
+              "name": "date_to"
+            },
+            {
+              "name": "product"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "cb9db02e-1d2e-49e8-9550-d74fb6514511",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Invoices"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "eed4fa0b-3fc7-4f35-8367-fc2345b12eb2",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const q = $('When Executed by Another Workflow').first().json;\nconst clean = v => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');\nconst num = v => Number(String(v ?? '').replace(/[^0-9.-]/g, '')) || 0;\nconst round = v => Math.round(v * 100) / 100;\nconst arg = v => ['', 'null', 'undefined', 'none', 'all', 'any'].includes(clean(v)) ? '' : String(v).trim();\n\nconst status = clean(arg(q.status)), vendor = clean(arg(q.vendor)), number = clean(arg(q.invoice_number));\nconst product = clean(arg(q.product)).replace(/s$/, '');\n\nconst parseItems = r => String(r.items ?? '').split('\\n').filter(Boolean).map(line => {\n  const [name, qty, rate, amount] = line.split(' | ');\n  return { name, qty: num(qty), rate: num(rate), amount: num(amount) };\n}).filter(i => !product || clean(i.name).includes(product));\nconst day = v => {\n  const now = DateTime.now().setZone('Asia/Kolkata');\n  if (clean(v) === 'today') return now.toFormat('yyyy-MM-dd');\n  if (clean(v) === 'yesterday') return now.minus({ days: 1 }).toFormat('yyyy-MM-dd');\n  return arg(v);\n};\nconst from = day(q.date_from), to = day(q.date_to);\nconst dateField = clean(q.date_type) === 'invoice' ? 'invoice_date' : 'processed_on';\n\nconst all = $input.all().map(i => i.json).filter(r => r.file_name);\nconst rows = all.filter(r => {\n  const s = clean(r.status), d = String(r[dateField] ?? '').slice(0, 10);\n  if (status === 'passed' || status === 'ok') { if (s !== 'ok') return false; }\n  else if (status === 'faulty') { if (s === 'ok') return false; }\n  else if (status && s !== status) return false;\n  if (vendor && !clean(r.vendor).includes(vendor)) return false;\n  if (number && !clean(r.invoice_number).includes(number)) return false;\n  if (from && (!d || d < from)) return false;\n  if (to && (!d || d > to)) return false;\n  if (product && !parseItems(r).length) return false;\n  return true;\n});\n\nconst totals = list => ({\n  count: list.length,\n  subtotal: round(list.reduce((s, r) => s + num(r.subtotal), 0)),\n  gst_billed: round(list.reduce((s, r) => s + num(r.gst_amount), 0)),\n  total: round(list.reduce((s, r) => s + num(r.total), 0))\n});\nconst groups = {};\nfor (const r of rows) (groups[r.vendor] ??= []).push(r);\nconst by_status = {};\nfor (const r of rows) by_status[r.status] = (by_status[r.status] || 0) + 1;\n\nconst products = {};\nfor (const r of rows) for (const i of parseItems(r)) {\n  const p = (products[i.name] ??= { product: i.name, passed_qty: 0, passed_amount_before_gst: 0, on_passed_invoices: 0, on_faulty_invoices: 0 });\n  if (r.status === 'OK') { p.passed_qty += i.qty; p.passed_amount_before_gst = round(p.passed_amount_before_gst + i.amount); p.on_passed_invoices++; }\n  else p.on_faulty_invoices++;\n}\n\n// Newest invoices: last one logged, and newest printed date (ignoring future dates)\nconst brief = r => r ? { file: r.file_name, status: r.status, vendor: r.vendor, invoice_number: r.invoice_number,\n  invoice_date: r.invoice_date, currency: r.currency || 'INR', total: num(r.total), received_on: r.processed_on, items: parseItems(r), link: r.link } : null;\nconst todayIST = day('today');\nconst dated = rows.filter(r => r.invoice_date && String(r.invoice_date).slice(0, 10) <= todayIST)\n  .sort((a, b) => String(a.invoice_date).localeCompare(String(b.invoice_date)));\n\nreturn [{ json: {\n  filters_used: { status, vendor, number, product, dateField, from, to },\n  matched: rows.length,\n  passed: totals(rows.filter(r => r.status === 'OK')),\n  faulty: totals(rows.filter(r => r.status !== 'OK')),\n  by_status,\n  by_vendor: Object.entries(groups).map(([name, l]) => ({\n    vendor: name, passed: totals(l.filter(r => r.status === 'OK')), faulty_count: l.filter(r => r.status !== 'OK').length })),\n  latest_received: brief(rows[rows.length - 1]),\n  latest_by_invoice_date: brief(dated[dated.length - 1]),\n  products: Object.values(products),\n  invoices: [...rows].sort((a, b) => num(b.total) - num(a.total)).slice(0, 30).map(r => ({\n    file: r.file_name, status: r.status, vendor: r.vendor, invoice_number: r.invoice_number,\n    invoice_date: r.invoice_date, currency: r.currency || 'INR', gst: num(r.gst_amount), total: num(r.total), received_on: r.processed_on, link: r.link,\n    ...(rows.length <= 10 && { items: parseItems(r) }),\n    ...(rows.length <= 3 && { pdf_text: r.pdf_text }) })),\n  list_truncated: rows.length > 30\n} }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        0
+      ],
+      "id": "f03666fc-531d-41c1-9236-b6f23398c2b5",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

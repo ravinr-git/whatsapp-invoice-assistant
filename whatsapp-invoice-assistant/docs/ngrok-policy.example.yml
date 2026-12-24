@@ -1,0 +1,9 @@
+# Lets WhatsApp reach n8n's webhooks and blocks everything else, including the n8n editor.
+# ngrok http 5678 --url https://YOUR-DOMAIN.ngrok-free.dev --traffic-policy-file docs/ngrok-policy.example.yml
+on_http_request:
+  - expressions:
+      - "!req.url.path.startsWith('/webhook')"
+    actions:
+      - type: deny
+        config:
+          status_code: 404

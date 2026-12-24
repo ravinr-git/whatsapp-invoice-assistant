@@ -1,0 +1,8 @@
+{
+  "name": "whatsapp-invoice-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "n8n workflows that read, check and log invoices, and answer questions about them on WhatsApp",
+  "scripts": { "test": "node tests/run-tests.js" },
+  "devDependencies": { "luxon": "^3.4.4" }
+}

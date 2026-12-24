@@ -1,0 +1,76 @@
+{
+  "name": "Invoice Error Alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "44cbf1cb-a119-4c80-b7a5-9f182a8cd53a",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const e = $input.first().json;\nconst err = e.execution?.error ?? e.trigger?.error ?? {};\nconst line = v => String(v ?? '').replace(/\\s+/g, ' ').slice(0, 300);\nreturn [{ json: { message: [\n  'Invoice assistant error',\n  '',\n  `Workflow: ${line(e.workflow?.name) || 'Unknown'}`,\n  `Step: ${line(e.execution?.lastNodeExecuted ?? err.node?.name) || 'Unknown'}`,\n  `Error: ${line(err.message) || 'No details given'}`,\n  e.execution?.url ? `Details (open on the n8n computer): ${e.execution.url}` : ''\n].join('\\n').trim() } }];\n"
+      },
+      "id": "51ec306f-39d3-4077-b221-6ce5e737e3f8",
+      "name": "Write alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "YOUR_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "YOUR_WHATSAPP_NUMBER",
+        "textBody": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "id": "78484d78-0f68-457c-b9d3-19f043c15aeb",
+      "name": "Send message",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        16
+      ],
+      "webhookId": "0202731a-ebb9-41ac-a610-a5177c79e61f"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Write alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write alert": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

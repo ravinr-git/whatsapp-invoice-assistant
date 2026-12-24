@@ -1,0 +1,2342 @@
+[
+ {
+  "name": "invoice_01.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "ABC Traders (Sample)",
+   "invoice_number": "INV-101",
+   "invoice_date": "2026-11-03",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "rate": 4200,
+     "amount": 21000
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 5,
+     "rate": 850,
+     "amount": 4250
+    }
+   ],
+   "subtotal": 25250,
+   "gst_rate": 18,
+   "gst_amount": 4545,
+   "total": 29795
+  },
+  "text": "ABC Traders (Sample)\nMG Road, Trivandrum, Kerala\nGSTIN: 32TEST00001A1Z0\nTAX INVOICE\nInvoice No: INV-101\nInvoice Date: 03-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nOffice chair 5 4,200.00 21,000.00\nDesk lamp 5 850.00 4,250.00\nSubtotal 25,250.00\nCGST 9% 2,272.50\nSGST 9% 2,272.50\nGrand Total ₹29,795.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_02.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Malabar Paper Mart (Sample)",
+   "invoice_number": "MPM/26-27/0045",
+   "invoice_date": "2026-11-05",
+   "line_items": [
+    {
+     "description": "A4 paper carton",
+     "quantity": 20,
+     "rate": 1450,
+     "amount": 29000
+    },
+    {
+     "description": "Spiral notebook",
+     "quantity": 100,
+     "rate": 42.5,
+     "amount": 4250
+    }
+   ],
+   "subtotal": 33250,
+   "gst_rate": 18,
+   "gst_amount": 5985,
+   "total": 39235
+  },
+  "text": "Malabar Paper Mart (Sample)\nBeach Road, Kozhikode, Kerala\nGSTIN: 32TEST00002B1Z0\nBILL\nBill No: MPM/26-27/0045\nDated: 05/11/2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nA4 paper carton 20 1,450.00 29,000.00\nSpiral notebook 100 42.50 4,250.00\nSubtotal 33,250.00\nCGST 9% 2,992.50\nSGST 9% 2,992.50\nTotal Payable ₹39,235.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_03.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "ABC Traders (Sample)",
+   "invoice_number": "INV-118",
+   "invoice_date": "2026-11-09",
+   "line_items": [
+    {
+     "description": "Steel filing cabinet",
+     "quantity": 3,
+     "rate": 9800,
+     "amount": 29400
+    },
+    {
+     "description": "Whiteboard 4x3 ft",
+     "quantity": 2,
+     "rate": 3309.32,
+     "amount": 6618.64
+    }
+   ],
+   "subtotal": 36018.64,
+   "gst_rate": 18,
+   "gst_amount": 6483.36,
+   "total": 42502
+  },
+  "text": "ABC Traders (Sample)\nMG Road, Trivandrum, Kerala\nGSTIN: 32TEST00001A1Z0\nTAX INVOICE\nInvoice No: INV-118\nInvoice Date: 09-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nSteel filing cabinet 3 9,800.00 29,400.00\nWhiteboard 4x3 ft 2 3,309.32 6,618.64\nSubtotal 36,018.64\nCGST 9% 3,241.68\nSGST 9% 3,241.68\nGrand Total ₹42,502.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_04.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Nila Tech Services (Sample)",
+   "invoice_number": "NTS-2026-310",
+   "invoice_date": "2026-11-12",
+   "line_items": [
+    {
+     "description": "Laptop servicing",
+     "quantity": 8,
+     "rate": 1200,
+     "amount": 9600
+    },
+    {
+     "description": "Network cabling (per point)",
+     "quantity": 14,
+     "rate": 650,
+     "amount": 9100
+    },
+    {
+     "description": "Site visit",
+     "quantity": 2,
+     "rate": 1500,
+     "amount": 3000
+    }
+   ],
+   "subtotal": 21700,
+   "gst_rate": 18,
+   "gst_amount": 3906,
+   "total": 25606
+  },
+  "text": "Invoice Nila Tech Services (Sample)\nInfopark Road, Kochi, Kerala\nGSTIN: 32TEST00003C1Z0\nInvoice #: NTS-2026-310\nDate of issue: 12 Nov 2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nLaptop servicing 8 1,200.00 9,600.00\nNetwork cabling (per point) 14 650.00 9,100.00\nSite visit 2 1,500.00 3,000.00\nSubtotal 21,700.00\nCGST 9% 1,953.00\nSGST 9% 1,953.00\nAmount Due ₹25,606.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_05.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Deccan Office Supplies (Sample)",
+   "invoice_number": "DOS/8842",
+   "invoice_date": "2026-11-14",
+   "line_items": [
+    {
+     "description": "Printer toner cartridge",
+     "quantity": 4,
+     "rate": 3250,
+     "amount": 13000
+    },
+    {
+     "description": "A4 paper carton",
+     "quantity": 6,
+     "rate": 1450,
+     "amount": 8700
+    }
+   ],
+   "subtotal": 21700,
+   "gst_rate": 18,
+   "gst_amount": 3906,
+   "total": 25606
+  },
+  "text": "Deccan Office Supplies (Sample)\nBrigade Road, Bengaluru, Karnataka\nGSTIN: 29TEST00004D1Z0\nTAX INVOICE\nInvoice No: DOS/8842\nInvoice Date: 14-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nPrinter toner cartridge 4 3,250.00 13,000.00\nA4 paper carton 6 1,450.00 8,700.00\nSubtotal 21,700.00\nIGST 18% 3,906.00\nGrand Total ₹25,606.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_06.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Periyar Logistics (Sample)",
+   "invoice_number": "INV-101",
+   "invoice_date": "2026-11-17",
+   "line_items": [
+    {
+     "description": "Freight Trivandrum to Kochi",
+     "quantity": 3,
+     "rate": 5400,
+     "amount": 16200
+    }
+   ],
+   "subtotal": 16200,
+   "gst_rate": 5,
+   "gst_amount": 810,
+   "total": 17010
+  },
+  "text": "Periyar Logistics (Sample)\nBypass Road, Aluva, Kerala\nGSTIN: 32TEST00005E1Z0\nBILL\nBill No: INV-101\nDated: 17/11/2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nFreight Trivandrum to Kochi 3 5,400.00 16,200.00\nSubtotal 16,200.00\nCGST 2.5% 405.00\nSGST 2.5% 405.00\nTotal Payable ₹17,010.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_07.pdf",
+  "expected": [
+   "Missing invoice number"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Coromandel Print House (Sample)",
+   "invoice_number": null,
+   "invoice_date": "2026-11-19",
+   "line_items": [
+    {
+     "description": "Brochure printing (A5)",
+     "quantity": 1000,
+     "rate": 6.75,
+     "amount": 6750
+    },
+    {
+     "description": "Visiting cards (box)",
+     "quantity": 10,
+     "rate": 320,
+     "amount": 3200
+    }
+   ],
+   "subtotal": 9950,
+   "gst_rate": 18,
+   "gst_amount": 1791,
+   "total": 11741
+  },
+  "text": "Invoice Coromandel Print House (Sample)\nAnna Salai, Chennai, Tamil Nadu\nGSTIN: 33TEST00006F1Z0\nDate of issue: 19 Nov 2026 Bill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nBrochure printing (A5) 1000 6.75 6,750.00\nVisiting cards (box) 10 320.00 3,200.00\nSubtotal 9,950.00\nIGST 18% 1,791.00\nAmount Due ₹11,741.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_08.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Nila Tech Services (Sample)",
+   "invoice_number": "NTS-2026-318",
+   "invoice_date": "2026-11-21",
+   "line_items": [
+    {
+     "description": "Monthly IT support",
+     "quantity": 1,
+     "rate": 18000,
+     "amount": 18000
+    }
+   ],
+   "subtotal": 18000,
+   "gst_rate": 18,
+   "gst_amount": 3240,
+   "total": 21240
+  },
+  "text": "Invoice Nila Tech Services (Sample)\nInfopark Road, Kochi, Kerala\nGSTIN: 32TEST00003C1Z0\nInvoice #: NTS-2026-318\nDate of issue: 21 Nov 2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nMonthly IT support 1 18,000.00 18,000.00\nSubtotal 18,000.00\nCGST 9% 1,620.00\nSGST 9% 1,620.00\nAmount Due ₹21,240.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_09.pdf",
+  "expected": [
+   "Total mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "ABC Traders (Sample)",
+   "invoice_number": "INV-126",
+   "invoice_date": "2026-11-24",
+   "line_items": [
+    {
+     "description": "Conference table",
+     "quantity": 1,
+     "rate": 28500,
+     "amount": 28500
+    },
+    {
+     "description": "Office chair",
+     "quantity": 8,
+     "rate": 4200,
+     "amount": 33600
+    }
+   ],
+   "subtotal": 62100,
+   "gst_rate": 18,
+   "gst_amount": 11178,
+   "total": 72378
+  },
+  "text": "ABC Traders (Sample)\nMG Road, Trivandrum, Kerala\nGSTIN: 32TEST00001A1Z0\nTAX INVOICE\nInvoice No: INV-126\nInvoice Date: 24-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nConference table 1 28,500.00 28,500.00\nOffice chair 8 4,200.00 33,600.00\nSubtotal 62,100.00\nCGST 9% 5,589.00\nSGST 9% 5,589.00\nGrand Total ₹72,378.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_10.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Malabar Paper Mart (Sample)",
+   "invoice_number": "MPM/26-27/0061",
+   "invoice_date": "2026-11-26",
+   "line_items": [
+    {
+     "description": "Gel pens (pack of 10)",
+     "quantity": 40,
+     "rate": 118.75,
+     "amount": 4750
+    },
+    {
+     "description": "Box files",
+     "quantity": 60,
+     "rate": 96.4,
+     "amount": 5784
+    }
+   ],
+   "subtotal": 10534,
+   "gst_rate": 18,
+   "gst_amount": 1896.12,
+   "total": 12430.12
+  },
+  "text": "Malabar Paper Mart (Sample)\nBeach Road, Kozhikode, Kerala\nGSTIN: 32TEST00002B1Z0\nBILL\nBill No: MPM/26-27/0061\nDated: 26/11/2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nGel pens (pack of 10) 40 118.75 4,750.00\nBox files 60 96.40 5,784.00\nSubtotal 10,534.00\nCGST 9% 948.06\nSGST 9% 948.06\nTotal Payable ₹12,430.12\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_11.pdf",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "ABC Traders (Sample)",
+   "invoice_number": "INV-118",
+   "invoice_date": "2026-11-09",
+   "line_items": [
+    {
+     "description": "Steel filing cabinet",
+     "quantity": 3,
+     "rate": 9800,
+     "amount": 29400
+    },
+    {
+     "description": "Whiteboard 4x3 ft",
+     "quantity": 2,
+     "rate": 3309.32,
+     "amount": 6618.64
+    }
+   ],
+   "subtotal": 36018.64,
+   "gst_rate": 18,
+   "gst_amount": 6483.36,
+   "total": 42502
+  },
+  "text": "ABC Traders (Sample)\nMG Road, Trivandrum, Kerala\nGSTIN: 32TEST00001A1Z0\nTAX INVOICE\nInvoice No: INV-118\nInvoice Date: 09-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nSteel filing cabinet 3 9,800.00 29,400.00\nWhiteboard 4x3 ft 2 3,309.32 6,618.64\nSubtotal 36,018.64\nCGST 9% 3,241.68\nSGST 9% 3,241.68\nGrand Total ₹42,502.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_12.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Periyar Logistics (Sample)",
+   "invoice_number": "PL-5520",
+   "invoice_date": "2026-11-28",
+   "line_items": [
+    {
+     "description": "Freight Kochi to Chennai",
+     "quantity": 2,
+     "rate": 14200,
+     "amount": 28400
+    },
+    {
+     "description": "Loading charges",
+     "quantity": 2,
+     "rate": 1100,
+     "amount": 2200
+    }
+   ],
+   "subtotal": 30600,
+   "gst_rate": 5,
+   "gst_amount": 1530,
+   "total": 32130
+  },
+  "text": "Periyar Logistics (Sample)\nBypass Road, Aluva, Kerala\nGSTIN: 32TEST00005E1Z0\nBILL\nBill No: PL-5520\nDated: 28/11/2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nFreight Kochi to Chennai 2 14,200.00 28,400.00\nLoading charges 2 1,100.00 2,200.00\nSubtotal 30,600.00\nCGST 2.5% 765.00\nSGST 2.5% 765.00\nTotal Payable ₹32,130.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_13.pdf",
+  "expected": [
+   "Missing date"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Malabar Paper Mart (Sample)",
+   "invoice_number": "MPM/26-27/0070",
+   "invoice_date": null,
+   "line_items": [
+    {
+     "description": "Courier bags (pack)",
+     "quantity": 25,
+     "rate": 310,
+     "amount": 7750
+    }
+   ],
+   "subtotal": 7750,
+   "gst_rate": 18,
+   "gst_amount": 1395,
+   "total": 9145
+  },
+  "text": "Malabar Paper Mart (Sample)\nBeach Road, Kozhikode, Kerala\nGSTIN: 32TEST00002B1Z0\nBILL\nBill No: MPM/26-27/0070 Bill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nCourier bags (pack) 25 310.00 7,750.00\nSubtotal 7,750.00\nCGST 9% 697.50\nSGST 9% 697.50\nTotal Payable ₹9,145.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_14.pdf",
+  "expected": [
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Coromandel Print House (Sample)",
+   "invoice_number": "CPH-774",
+   "invoice_date": "2026-12-03",
+   "line_items": [
+    {
+     "description": "Flex banner 6x3 ft",
+     "quantity": 4,
+     "rate": 1350,
+     "amount": 5400
+    },
+    {
+     "description": "Poster A2",
+     "quantity": 50,
+     "rate": 85,
+     "amount": 4250
+    }
+   ],
+   "subtotal": 10650,
+   "gst_rate": 18,
+   "gst_amount": 1917,
+   "total": 12567
+  },
+  "text": "Invoice Coromandel Print House (Sample)\nAnna Salai, Chennai, Tamil Nadu\nGSTIN: 33TEST00006F1Z0\nInvoice #: CPH-774\nDate of issue: 3 Dec 2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nFlex banner 6x3 ft 4 1,350.00 5,400.00\nPoster A2 50 85.00 4,250.00\nSubtotal 10,650.00\nIGST 18% 1,917.00\nAmount Due ₹12,567.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_15.pdf",
+  "expected": [
+   "GST mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Nila Tech Services (Sample)",
+   "invoice_number": "NTS-2026-327",
+   "invoice_date": "2026-12-05",
+   "line_items": [
+    {
+     "description": "CCTV installation",
+     "quantity": 1,
+     "rate": 32000,
+     "amount": 32000
+    },
+    {
+     "description": "Hard disk 2 TB",
+     "quantity": 2,
+     "rate": 5600,
+     "amount": 11200
+    }
+   ],
+   "subtotal": 43200,
+   "gst_rate": 18,
+   "gst_amount": 5184,
+   "total": 48384
+  },
+  "text": "Invoice Nila Tech Services (Sample)\nInfopark Road, Kochi, Kerala\nGSTIN: 32TEST00003C1Z0\nInvoice #: NTS-2026-327\nDate of issue: 5 Dec 2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nCCTV installation 1 32,000.00 32,000.00\nHard disk 2 TB 2 5,600.00 11,200.00\nSubtotal 43,200.00\nCGST 9% 2,592.00\nSGST 9% 2,592.00\nAmount Due ₹48,384.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_16.pdf",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Deccan Office Supplies (Sample)",
+   "invoice_number": "DOS 8842",
+   "invoice_date": "2026-11-14",
+   "line_items": [
+    {
+     "description": "Printer toner cartridge",
+     "quantity": 4,
+     "rate": 3250,
+     "amount": 13000
+    },
+    {
+     "description": "A4 paper carton",
+     "quantity": 6,
+     "rate": 1450,
+     "amount": 8700
+    }
+   ],
+   "subtotal": 21700,
+   "gst_rate": 18,
+   "gst_amount": 3906,
+   "total": 25606
+  },
+  "text": "Deccan Office Supplies (Sample)\nBrigade Road, Bengaluru, Karnataka\nGSTIN: 29TEST00004D1Z0\nTAX INVOICE\nInvoice No: DOS 8842\nInvoice Date: 14-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nPrinter toner cartridge 4 3,250.00 13,000.00\nA4 paper carton 6 1,450.00 8,700.00\nSubtotal 21,700.00\nIGST 18% 3,906.00\nGrand Total ₹25,606.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_17.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Nila Tech Services (Sample)",
+   "invoice_number": "NTS-2026-331",
+   "invoice_date": "2026-12-21",
+   "line_items": [
+    {
+     "description": "Monthly IT support",
+     "quantity": 1,
+     "rate": 18000,
+     "amount": 18000
+    }
+   ],
+   "subtotal": 18000,
+   "gst_rate": 18,
+   "gst_amount": 3240,
+   "total": 21240
+  },
+  "text": "Invoice Nila Tech Services (Sample)\nInfopark Road, Kochi, Kerala\nGSTIN: 32TEST00003C1Z0\nInvoice #: NTS-2026-331\nDate of issue: 21 Dec 2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nMonthly IT support 1 18,000.00 18,000.00\nSubtotal 18,000.00\nCGST 9% 1,620.00\nSGST 9% 1,620.00\nAmount Due ₹21,240.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_18.pdf",
+  "expected": [
+   "Future date"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Deccan Office Supplies (Sample)",
+   "invoice_number": "DOS/8907",
+   "invoice_date": "2062-12-12",
+   "line_items": [
+    {
+     "description": "Paper shredder",
+     "quantity": 2,
+     "rate": 7900,
+     "amount": 15800
+    }
+   ],
+   "subtotal": 15800,
+   "gst_rate": 18,
+   "gst_amount": 2844,
+   "total": 18644
+  },
+  "text": "Deccan Office Supplies (Sample)\nBrigade Road, Bengaluru, Karnataka\nGSTIN: 29TEST00004D1Z0\nTAX INVOICE\nInvoice No: DOS/8907\nInvoice Date: 12-12-2062\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nPaper shredder 2 7,900.00 15,800.00\nSubtotal 15,800.00\nIGST 18% 2,844.00\nGrand Total ₹18,644.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_19.pdf",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "ABC Traders (Sample)",
+   "invoice_number": "INV-126",
+   "invoice_date": "2026-11-24",
+   "line_items": [
+    {
+     "description": "Conference table",
+     "quantity": 1,
+     "rate": 28500,
+     "amount": 28500
+    },
+    {
+     "description": "Office chair",
+     "quantity": 10,
+     "rate": 4200,
+     "amount": 42000
+    }
+   ],
+   "subtotal": 70500,
+   "gst_rate": 18,
+   "gst_amount": 12690,
+   "total": 83190
+  },
+  "text": "ABC Traders (Sample)\nMG Road, Trivandrum, Kerala\nGSTIN: 32TEST00001A1Z0\nTAX INVOICE\nInvoice No: INV-126\nInvoice Date: 24-11-2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nConference table 1 28,500.00 28,500.00\nOffice chair 10 4,200.00 42,000.00\nSubtotal 70,500.00\nCGST 9% 6,345.00\nSGST 9% 6,345.00\nGrand Total ₹83,190.00\nPayment due within 30 days.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "invoice_20.pdf",
+  "expected": [
+   "Not an invoice"
+  ],
+  "extracted": {
+   "document_type": "quotation",
+   "vendor": "Coromandel Print House (Sample)",
+   "invoice_number": "Q-2091",
+   "invoice_date": "2026-12-18",
+   "line_items": [
+    {
+     "description": "Catalogue printing (24 pages)",
+     "quantity": 500,
+     "rate": 64,
+     "amount": 32000
+    }
+   ],
+   "subtotal": 32000,
+   "gst_rate": 18,
+   "gst_amount": 5760,
+   "total": 37760
+  },
+  "text": "QUOTATION Coromandel Print House (Sample)\nAnna Salai, Chennai, Tamil Nadu\nGSTIN: 33TEST00006F1Z0\nQuotation No: Q-2091\nDate of issue: 18 Dec 2026\nBill To:\nAmplify Demo Stores (Sample)\nPattom, Trivandrum, Kerala\nGSTIN: 32TEST00099X1Z0\nDescription Qty Rate (₹) Amount (₹)\nCatalogue printing (24 pages) 500 64.00 32,000.00\nSubtotal 32,000.00\nIGST 18% 5,760.00\nAmount Due ₹37,760.00\nQuotation valid for 30 days. This is not a bill.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_05.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Meera Nair Design (Sample)",
+   "invoice_number": "MND-037",
+   "invoice_date": "2026-12-14",
+   "line_items": [
+    {
+     "description": "logo design fixed fee",
+     "quantity": 1,
+     "rate": 12000,
+     "amount": 12000
+    },
+    {
+     "description": "extra revisions in November",
+     "quantity": 6,
+     "rate": 800,
+     "amount": 4800
+    }
+   ],
+   "subtotal": 16800,
+   "gst_amount": 0,
+   "total": 16800,
+   "gst_rate": 0
+  },
+  "text": "Meera Nair Design (Sample)\nVazhuthacaud, Trivandrum\n14 December 2026\nTo: Amplify Demo Stores (Sample)\nInvoice MND-037: logo refresh\nDear team,\nThank you for the lovely project. For the logo design I am charging the agreed fixed fee of\n₹12,000. The extra revisions in November took 6 hours at ₹800 an hour, which comes to\n₹4,800.\nThat makes ₹16,800 in total. I am not registered for GST, so no tax has been added.\nPlease transfer the amount within 15 days.\nWarm regards,\nMeera\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_01.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "CAFE MONSOON (SAMPLE)",
+   "invoice_number": "CM/7731",
+   "invoice_date": "2026-12-19",
+   "line_items": [
+    {
+     "description": "Filter coffee",
+     "quantity": 12,
+     "rate": 40,
+     "amount": 480
+    },
+    {
+     "description": "Veg thali",
+     "quantity": 12,
+     "rate": 180,
+     "amount": 2160
+    },
+    {
+     "description": "Medu vada",
+     "quantity": 10,
+     "rate": 30,
+     "amount": 300
+    }
+   ],
+   "subtotal": 2800,
+   "gst_amount": 140,
+   "total": 2940,
+   "prices_include_tax": true,
+   "gst_rate": 5
+  },
+  "text": "CAFE MONSOON (SAMPLE)\nMuseum Road, Trivandrum\nGSTIN 32TEST00011K1Z0\nBill# CM/7731 19-Dec-26 20:14\nFilter coffee\n12 x 40.00 480.00\nVeg thali\n12 x 180.00 2,160.00\nMedu vada\n10 x 30.00 300.00\nTOTAL ₹2,940.00\nPrices include 5% GST\nTaxable value 2,800.00\nCGST 2.5% 70.00\nSGST 2.5% 70.00\nPaid by UPI. Thank you!\nFictional sample data"
+ },
+ {
+  "name": "hard_02.pdf",
+  "expected": [
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Zenith Facility Services (Sample)",
+   "invoice_number": "ZFS/KOC/2026/0912",
+   "invoice_date": "2026-12-02",
+   "line_items": [
+    {
+     "description": "Housekeeping (monthly)",
+     "quantity": 2,
+     "rate": 18500,
+     "amount": 37000
+    },
+    {
+     "description": "Pest control visit",
+     "quantity": 1,
+     "rate": 6500,
+     "amount": 6500
+    },
+    {
+     "description": "Window cleaning",
+     "quantity": 4,
+     "rate": 1200,
+     "amount": 5800
+    }
+   ],
+   "subtotal": 49300,
+   "gst_amount": 8874,
+   "total": 58174,
+   "gst_rate": 18
+  },
+  "text": "TAX INVOICE (ORIGINAL FOR RECIPIENT)\nZenith Facility Services (Sample)\nKakkanad, Kochi, Kerala | GSTIN: 32TEST00012L1Z0\nDoc. Ref.: ZFS/KOC/2026/0912\nDoc. Date: 2026.12.02\nPlace of supply: 32-Kerala\nRecipient: Amplify Demo Stores (Sample), Pattom, Trivandrum. GSTIN: 32TEST00099X1Z0\nSl Service SAC Qty Unit price Taxable CGST 9% SGST 9% Line total\n1 Housekeeping (monthly) 998533 2 18,500.00 37,000.00 3,330.00 3,330.00 43,660.00\n2 Pest control visit 998531 1 6,500.00 6,500.00 585.00 585.00 7,670.00\n3 Window cleaning 998533 4 1,200.00 5,800.00 522.00 522.00 6,844.00\nTotals 49,300.00 4,437.00 4,437.00 58,174.00\nInvoice value: ₹58,174.00 (Rupees fifty-eight thousand one hundred and seventy-four only)\nAuthorised signatory\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_03.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Kairali Furnishings (Sample)",
+   "invoice_number": "KF-2291",
+   "invoice_date": "2026-12-07",
+   "line_items": [
+    {
+     "description": "Blackout curtain (pair)",
+     "quantity": 10,
+     "rate": 1500,
+     "amount": 15000
+    },
+    {
+     "description": "Cushion cover",
+     "quantity": 20,
+     "rate": 350,
+     "amount": 7000
+    }
+   ],
+   "subtotal": 22000,
+   "gst_amount": 3654,
+   "total": 23954,
+   "gst_rate": 18,
+   "discount": 2200,
+   "other_charges": 500
+  },
+  "text": "Kairali Furnishings (Sample)\nChalai Bazaar, Trivandrum | GSTIN 32TEST00013M1Z0\nINVOICE\nKF-2291\nISSUED\n7th December 2026\nDUE\n21st December 2026\nBlackout curtain (pair)\n10 pcs at ₹1,500.00 each\n15,000.00\nCushion cover\n20 pcs at ₹350.00 each\n7,000.00\nItems total 22,000.00\nFestive discount (10%) - 2,200.00\nDelivery 500.00\nTaxable amount 20,300.00\nCGST @ 9% 1,827.00\nSGST @ 9% 1,827.00\nTo pay ₹23,954.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_03.pdf (subtotal 20300)",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Kairali Furnishings (Sample)",
+   "invoice_number": "KF-2291X",
+   "invoice_date": "2026-12-07",
+   "line_items": [
+    {
+     "description": "Blackout curtain (pair)",
+     "quantity": 10,
+     "rate": 1500,
+     "amount": 15000
+    },
+    {
+     "description": "Cushion cover",
+     "quantity": 20,
+     "rate": 350,
+     "amount": 7000
+    }
+   ],
+   "subtotal": 20300,
+   "gst_amount": 3654,
+   "total": 23954,
+   "gst_rate": 18,
+   "discount": 2200,
+   "other_charges": 500
+  },
+  "text": "Kairali Furnishings (Sample)\nChalai Bazaar, Trivandrum | GSTIN 32TEST00013M1Z0\nINVOICE\nKF-2291\nISSUED\n7th December 2026\nDUE\n21st December 2026\nBlackout curtain (pair)\n10 pcs at ₹1,500.00 each\n15,000.00\nCushion cover\n20 pcs at ₹350.00 each\n7,000.00\nItems total 22,000.00\nFestive discount (10%) - 2,200.00\nDelivery 500.00\nTaxable amount 20,300.00\nCGST @ 9% 1,827.00\nSGST @ 9% 1,827.00\nTo pay ₹23,954.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_04.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "GREEN BASKET WHOLESALE (SAMPLE)",
+   "invoice_number": "GB26/1184",
+   "invoice_date": "2026-12-11",
+   "line_items": [
+    {
+     "description": "Matta rice 25 kg",
+     "quantity": 10,
+     "rate": 600,
+     "amount": 6000,
+     "gst_rate": 5
+    },
+    {
+     "description": "Coconut oil 5 L",
+     "quantity": 6,
+     "rate": 900,
+     "amount": 5400,
+     "gst_rate": 5
+    },
+    {
+     "description": "Detergent 4 kg",
+     "quantity": 8,
+     "rate": 450,
+     "amount": 3600,
+     "gst_rate": 18
+    }
+   ],
+   "subtotal": 15000,
+   "gst_amount": 1218,
+   "total": 16218,
+   "gst_rate": 5
+  },
+  "text": "GREEN BASKET WHOLESALE (SAMPLE)\nPalayam Market, Trivandrum. GST Regn: 32TEST00014N1Z0\nInv. GB26/1184 Dt. 11.12.2026\nGoods HSN Qty Price Value GST% Tax\nMatta rice 25 kg 1006 10 600.00 6,000.00 5 300.00\nCoconut oil 5 L 1513 6 900.00 5,400.00 5 270.00\nDetergent 4 kg 3402 8 450.00 3,600.00 18 648.00\nTax summary\n5% goods: value 11,400.00, tax 570.00\n18% goods: value 3,600.00, tax 648.00\nValue 15,000.00 + Tax 1,218.00 = ₹16,218.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_06.pdf",
+  "expected": [
+   "Foreign currency"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Northlake Cloud Inc. (Sample)",
+   "invoice_number": "NLC-88120-0007",
+   "invoice_date": "2026-12-05",
+   "line_items": [
+    {
+     "description": "Team plan (seats)",
+     "quantity": 5,
+     "rate": 24,
+     "amount": 120
+    },
+    {
+     "description": "Storage (GB)",
+     "quantity": 250,
+     "rate": 0.1,
+     "amount": 25
+    }
+   ],
+   "subtotal": 145,
+   "gst_amount": 0,
+   "total": 145,
+   "gst_rate": 0,
+   "currency": "USD"
+  },
+  "text": "northlake \nReceipt / Invoice\nInvoice number NLC-88120-0007\nDate of issue December 5, 2026\nBilling period Dec 5, 2026 – Jan 4, 2027\nNorthlake Cloud Inc. (Sample)\n500 Harbor Street, Springfield, USA\nBill to\nAmplify Demo Stores (Sample)\n$145.00 USD due December 5, 2026\nDescription Qty Unit price Amount\nTeam plan (seats) 5 $24.00 $120.00\nStorage (GB) 250 $0.10 $25.00\nSubtotal $145.00\nTax $0.00\nAmount due $145.00 USD\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_07.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Anchor Hardware Depot (Sample)",
+   "invoice_number": "AHD/3307",
+   "invoice_date": "2026-12-16",
+   "line_items": [
+    {
+     "description": "Wood screws box",
+     "quantity": 2,
+     "rate": 85,
+     "amount": 170
+    },
+    {
+     "description": "Wall plugs pack",
+     "quantity": 9,
+     "rate": 60,
+     "amount": 540
+    },
+    {
+     "description": "Steel hinges",
+     "quantity": 7,
+     "rate": 140,
+     "amount": 980
+    },
+    {
+     "description": "Door handles",
+     "quantity": 5,
+     "rate": 320,
+     "amount": 1600
+    },
+    {
+     "description": "Tower bolts",
+     "quantity": 3,
+     "rate": 95,
+     "amount": 285
+    },
+    {
+     "description": "Padlock 50 mm",
+     "quantity": 10,
+     "rate": 275,
+     "amount": 2750
+    },
+    {
+     "description": "PVC elbow 1 in",
+     "quantity": 8,
+     "rate": 28,
+     "amount": 224
+    },
+    {
+     "description": "PVC pipe 3 m",
+     "quantity": 6,
+     "rate": 390,
+     "amount": 2340
+    },
+    {
+     "description": "Teflon tape",
+     "quantity": 4,
+     "rate": 22,
+     "amount": 88
+    },
+    {
+     "description": "Water tap",
+     "quantity": 2,
+     "rate": 450,
+     "amount": 900
+    },
+    {
+     "description": "Shower head",
+     "quantity": 9,
+     "rate": 680,
+     "amount": 6120
+    },
+    {
+     "description": "Sink strainer",
+     "quantity": 7,
+     "rate": 75,
+     "amount": 525
+    },
+    {
+     "description": "Copper wire 90 m",
+     "quantity": 5,
+     "rate": 1850,
+     "amount": 9250
+    },
+    {
+     "description": "Switch 6 A",
+     "quantity": 3,
+     "rate": 48,
+     "amount": 144
+    },
+    {
+     "description": "Socket 16 A",
+     "quantity": 10,
+     "rate": 96,
+     "amount": 960
+    },
+    {
+     "description": "MCB 32 A",
+     "quantity": 8,
+     "rate": 310,
+     "amount": 2480
+    },
+    {
+     "description": "LED bulb 9 W",
+     "quantity": 6,
+     "rate": 110,
+     "amount": 660
+    },
+    {
+     "description": "Tube light 20 W",
+     "quantity": 4,
+     "rate": 240,
+     "amount": 960
+    },
+    {
+     "description": "Extension box",
+     "quantity": 2,
+     "rate": 520,
+     "amount": 1040
+    },
+    {
+     "description": "Cable ties pack",
+     "quantity": 9,
+     "rate": 65,
+     "amount": 585
+    },
+    {
+     "description": "Paint brush 4 in",
+     "quantity": 7,
+     "rate": 90,
+     "amount": 630
+    },
+    {
+     "description": "Paint roller",
+     "quantity": 5,
+     "rate": 160,
+     "amount": 800
+    },
+    {
+     "description": "Wall putty 5 kg",
+     "quantity": 3,
+     "rate": 410,
+     "amount": 1230
+    },
+    {
+     "description": "Primer 4 L",
+     "quantity": 10,
+     "rate": 980,
+     "amount": 9800
+    },
+    {
+     "description": "Emulsion 10 L",
+     "quantity": 8,
+     "rate": 2650,
+     "amount": 21200
+    },
+    {
+     "description": "Sandpaper pack",
+     "quantity": 6,
+     "rate": 120,
+     "amount": 720
+    },
+    {
+     "description": "Masking tape",
+     "quantity": 4,
+     "rate": 55,
+     "amount": 220
+    },
+    {
+     "description": "Drill bit set",
+     "quantity": 2,
+     "rate": 740,
+     "amount": 1480
+    },
+    {
+     "description": "Claw hammer",
+     "quantity": 9,
+     "rate": 360,
+     "amount": 3240
+    },
+    {
+     "description": "Spirit level",
+     "quantity": 7,
+     "rate": 430,
+     "amount": 3010
+    },
+    {
+     "description": "Measuring tape",
+     "quantity": 5,
+     "rate": 185,
+     "amount": 925
+    },
+    {
+     "description": "Safety gloves",
+     "quantity": 3,
+     "rate": 70,
+     "amount": 210
+    }
+   ],
+   "subtotal": 76066,
+   "gst_amount": 13691.88,
+   "total": 89758,
+   "gst_rate": 18
+  },
+  "text": "Anchor Hardware Depot (Sample)\nEast Fort, Trivandrum. GSTIN: 32TEST00017Q1Z0\nTax Invoice AHD/3307\n16/12/2026 Page 1 of 2\n# Item Qty Rate Amount\n1 Wood screws box 2 85.00 170.00\n2 Wall plugs pack 9 60.00 540.00\n3 Steel hinges 7 140.00 980.00\n4 Door handles 5 320.00 1,600.00\n5 Tower bolts 3 95.00 285.00\n6 Padlock 50 mm 10 275.00 2,750.00\n7 PVC elbow 1 in 8 28.00 224.00\n8 PVC pipe 3 m 6 390.00 2,340.00\n9 Teflon tape 4 22.00 88.00\n10 Water tap 2 450.00 900.00\n11 Shower head 9 680.00 6,120.00\n12 Sink strainer 7 75.00 525.00\n13 Copper wire 90 m 5 1,850.00 9,250.00\n14 Switch 6 A 3 48.00 144.00\n15 Socket 16 A 10 96.00 960.00\n16 MCB 32 A 8 310.00 2,480.00\n17 LED bulb 9 W 6 110.00 660.00\n18 Tube light 20 W 4 240.00 960.00\n19 Extension box 2 520.00 1,040.00\n20 Cable ties pack 9 65.00 585.00\n21 Paint brush 4 in 7 90.00 630.00\n22 Paint roller 5 160.00 800.00\n23 Wall putty 5 kg 3 410.00 1,230.00\n24 Primer 4 L 10 980.00 9,800.00\nCarried forward 45,061.00\nFictional sample data for workflow testing.\n\nAnchor Hardware Depot (Sample)\nEast Fort, Trivandrum. GSTIN: 32TEST00017Q1Z0\nTax Invoice AHD/3307\n16/12/2026 Page 2 of 2\n# Item Qty Rate Amount\nBrought forward 45,061.00\n25 Emulsion 10 L 8 2,650.00 21,200.00\n26 Sandpaper pack 6 120.00 720.00\n27 Masking tape 4 55.00 220.00\n28 Drill bit set 2 740.00 1,480.00\n29 Claw hammer 9 360.00 3,240.00\n30 Spirit level 7 430.00 3,010.00\n31 Measuring tape 5 185.00 925.00\n32 Safety gloves 3 70.00 210.00\nTaxable value 76,066.00\nCGST 9% 6,845.94\nSGST 9% 6,845.94\nRound off 0.12\nNet payable ₹89,758.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_09.pdf",
+  "expected": [
+   "Not an invoice"
+  ],
+  "extracted": {
+   "document_type": "other",
+   "vendor": "ABC Traders (Sample)",
+   "invoice_number": "CN-014",
+   "invoice_date": "2026-12-10",
+   "line_items": [
+    {
+     "description": "Office chair returned",
+     "quantity": 1,
+     "rate": 4200,
+     "amount": -4200
+    }
+   ],
+   "subtotal": -4200,
+   "gst_amount": -756,
+   "total": -4956,
+   "gst_rate": 18
+  },
+  "text": "CREDIT NOTE \nABC Traders (Sample)\nGSTIN: 32TEST00001A1Z0\nCredit Note No: CN-014\nDate: 10-12-2026\nAgainst Invoice No: INV-101 dated 03-11-2026\nOffice chair returned (1 x 4,200.00) -4,200.00\nCGST 9% -378.00\nSGST 9% -378.00\nTotal credited to your account -₹4,956.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_10.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Studio Palmyra",
+   "invoice_number": "SP-0058",
+   "invoice_date": "2026-12-18",
+   "line_items": [
+    {
+     "description": "Website design and build",
+     "quantity": 1,
+     "rate": 50000,
+     "amount": 50000
+    }
+   ],
+   "subtotal": 50000,
+   "gst_amount": 9000,
+   "total": 59000,
+   "gst_rate": 18
+  },
+  "text": "Studio\nPalmyra\n(Sample)\nBALANCE DUE\n₹39,000.00\nAdvance received\n₹20,000.00\nInvoice total\n₹59,000.00\nNo. SP-0058\n18 Dec 2026\nGSTIN 32TEST00020T1Z0\nInvoice for\nAmplify Demo Stores (Sample)\nWebsite design and build 50,000.00\nNet 50,000.00\nCGST 9% 4,500.00\nSGST 9% 4,500.00\nInvoice total 59,000.00\nLess: advance received 01 Dec 2026 - 20,000.00\nBalance due 39,000.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "hard_08.pdf",
+  "expected": [
+   "Scanned, needs review"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Made up",
+   "invoice_number": "1",
+   "invoice_date": "2026-01-01",
+   "line_items": [],
+   "total": 99
+  },
+  "text": ""
+ },
+ {
+  "name": "fresh_01.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Kaveri Textiles (Sample)",
+   "invoice_number": "KT/26-27/0418",
+   "invoice_date": "2026-12-15",
+   "line_items": [
+    {
+     "description": "Cotton bedsheet set",
+     "quantity": 120,
+     "rate": 850,
+     "amount": 102000
+    },
+    {
+     "description": "Pillow cover",
+     "quantity": 300,
+     "rate": 95,
+     "amount": 28500
+    },
+    {
+     "description": "Bath towel",
+     "quantity": 150,
+     "rate": 320,
+     "amount": 48000
+    }
+   ],
+   "subtotal": 178500,
+   "gst_rate": 5,
+   "gst_amount": 8925,
+   "total": 187425,
+   "currency": "INR"
+  },
+  "text": "Kaveri Textiles (Sample)\nChickpet, Bengaluru, Karnataka\nGSTIN 29TEST00031K1Z0\nTAX INVOICE\nInvoice No: KT/26-27/0418 Date: 15-Dec-2026\nConsignee: Amplify Demo Stores (Sample), Trivandrum, Kerala (32)\nPlace of supply: Kerala (inter-state)\n# Goods Pcs Rate Amount\n1 Cotton bedsheet set 120 850.00 1,02,000.00\n2 Pillow cover 300 95.00 28,500.00\n3 Bath towel 150 320.00 48,000.00\nTaxable value 1,78,500.00\nIGST @ 5% 8,925.00\nInvoice value ₹1,87,425.00\nRupees One Lakh Eighty Seven Thousand Four Hundred Twenty Five Only\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_02.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "SREE MURUGAN ELECTRICALS (SAMPLE)",
+   "invoice_number": "SM-5512",
+   "invoice_date": "2026-12-18",
+   "line_items": [
+    {
+     "description": "LED panel 15 W",
+     "quantity": 12,
+     "rate": 450,
+     "amount": 5400
+    },
+    {
+     "description": "Switch board 6 module",
+     "quantity": 8,
+     "rate": 275,
+     "amount": 2200
+    },
+    {
+     "description": "Copper wire coil",
+     "quantity": 3,
+     "rate": 1450,
+     "amount": 4350
+    }
+   ],
+   "subtotal": 11950,
+   "gst_rate": 18,
+   "gst_amount": 2151,
+   "total": 14101,
+   "currency": "INR"
+  },
+  "text": "[Read by OCR]\n# SREE MURUGAN ELECTRICALS (SAMPLE)\n\nAttingal, Trivandrum GSTIN 32TEST00032L1Z0\n\nGST BILL\n\nBill No. SM-5512\nTo: Amplify Demo Stores (Sample)\nDate: 18/12/2026\n\n|  Sl | Item | Qty | Rate | Amount  |\n| --- | --- | --- | --- | --- |\n|  1 | LED panel 15 W | 12 | 450.00 | 5,400.00  |\n|  2 | Switch board 6 module | 8 | 275.00 | 2,200.00  |\n|  3 | Copper wire coil | 3 | 1,450.00 | 4,350.00  |\n|  Total |   |   |   | 11,950.00  |\n|  CGST 9% |   |   |   | 1,075.50  |\n|  SGST 9% |   |   |   | 1,075.50  |\n|  Grand Total |   |   |   | ₹14,101.00  |\n\nFor Sree Murugan Electricals (Sample)\n\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_03.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "CITY OVEN BAKERY (SAMPLE)",
+   "invoice_number": "20931",
+   "invoice_date": "2026-12-21",
+   "line_items": [
+    {
+     "description": "Veg puff",
+     "quantity": 40,
+     "rate": 18,
+     "amount": 720
+    },
+    {
+     "description": "Fruit cake 1 kg",
+     "quantity": 2,
+     "rate": 450,
+     "amount": 900
+    },
+    {
+     "description": "Tea",
+     "quantity": 40,
+     "rate": 12,
+     "amount": 480
+    }
+   ],
+   "subtotal": 2100,
+   "gst_rate": 5,
+   "gst_amount": 105,
+   "total": 2205,
+   "currency": "INR"
+  },
+  "text": "[Read by OCR]\nCITY OVEN BAKERY (SAMPLE)\nStatue, Trivandrum\nGSTIN 32TEST00033M1Z0\n\nBILL 20931\n21-12-26 17:42\n\n|  Veg puff | 40 x 18.00 | 720.00  |\n| --- | --- | --- |\n|  Fruit cake 1 kg | 2 x 450.00 | 900.00  |\n|  Tea | 40 x 12.00 | 480.00  |\n\n|  SUB TOTAL | 2,100.00  |\n| --- | --- |\n|  CGST 2.5% | 52.50  |\n|  SGST 2.5% | 52.50  |\n|  NET | Rs 2,205.00  |\n\nTHANK YOU\n\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "03 misread date",
+  "expected": [
+   "Old date"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "CITY OVEN BAKERY (SAMPLE)",
+   "invoice_number": "x1",
+   "invoice_date": "2021-12-26",
+   "line_items": [
+    {
+     "description": "Veg puff",
+     "quantity": 40,
+     "rate": 18,
+     "amount": 720
+    },
+    {
+     "description": "Fruit cake 1 kg",
+     "quantity": 2,
+     "rate": 450,
+     "amount": 900
+    },
+    {
+     "description": "Tea",
+     "quantity": 40,
+     "rate": 12,
+     "amount": 480
+    }
+   ],
+   "subtotal": 2100,
+   "gst_rate": 5,
+   "gst_amount": 105,
+   "total": 2205,
+   "currency": "INR"
+  },
+  "text": "[Read by OCR]\nCITY OVEN BAKERY (SAMPLE)\nStatue, Trivandrum\nGSTIN 32TEST00033M1Z0\n\nBILL 20931\n21-12-26 17:42\n\n|  Veg puff | 40 x 18.00 | 720.00  |\n| --- | --- | --- |\n|  Fruit cake 1 kg | 2 x 450.00 | 900.00  |\n|  Tea | 40 x 12.00 | 480.00  |\n\n|  SUB TOTAL | 2,100.00  |\n| --- | --- |\n|  CGST 2.5% | 52.50  |\n|  SGST 2.5% | 52.50  |\n|  NET | Rs 2,205.00  |\n\nTHANK YOU\n\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_04.pdf",
+  "expected": [
+   "Total mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Vayal Plumbing Works (Sample)",
+   "invoice_number": "VPW-882",
+   "invoice_date": "2026-12-12",
+   "line_items": [
+    {
+     "description": "Pipe fitting set",
+     "quantity": 6,
+     "rate": 780,
+     "amount": 4680
+    },
+    {
+     "description": "Tap replacement",
+     "quantity": 4,
+     "rate": 650,
+     "amount": 2600
+    },
+    {
+     "description": "Labour",
+     "quantity": 1,
+     "rate": 1500,
+     "amount": 1500
+    }
+   ],
+   "subtotal": 8780,
+   "gst_rate": 18,
+   "gst_amount": 1580.4,
+   "total": 11360.4,
+   "currency": "INR"
+  },
+  "text": "[Read by OCR]\n# Vayal Plumbing Works (Sample)\n\nKazhakkoottam, Trivandrum. GSTIN 32TEST00034N1Z0\n\nInvoice: VPW-882\n12 December 2026\nCustomer: Amplify Demo Stores (Sample)\n\n|  No | Work done | Qty | Rate | Amount  |\n| --- | --- | --- | --- | --- |\n|  1 | Pipe fitting set | 6 | 780.00 | 4,680.00  |\n|  2 | Tap replacement | 4 | 650.00 | 2,600.00  |\n|  3 | Labour | 1 | 1,500.00 | 1,500.00  |\n\nSub total 8,780.00\nGST 18% 1,580.40\nTOTAL ₹11,360.40\n\nPastoral sample data for workflow testing."
+ },
+ {
+  "name": "fresh_05.pdf",
+  "expected": [
+   "Not an invoice"
+  ],
+  "extracted": {
+   "document_type": "other",
+   "vendor": "Orchid Lane Events (Sample), Kowdiar, Trivandrum. GSTIN 32TEST00035P1Z0",
+   "invoice_number": "PI-2026-61",
+   "invoice_date": "2026-12-20",
+   "line_items": [
+    {
+     "description": "Stage decoration",
+     "quantity": 1,
+     "rate": 35000,
+     "amount": 35000
+    },
+    {
+     "description": "Sound system hire",
+     "quantity": 1,
+     "rate": 12000,
+     "amount": 12000
+    }
+   ],
+   "subtotal": 47000,
+   "gst_rate": 18,
+   "gst_amount": 8460,
+   "total": 55460,
+   "currency": "INR"
+  },
+  "text": "P R O F O R M A I N V O I C E\nOrchid Lane Events (Sample), Kowdiar, Trivandrum. GSTIN 32TEST00035P1Z0\nPI No: PI-2026-61\nDate: 20 Dec 2026\nPrepared for: Amplify Demo Stores (Sample)\nService Qty Price Value\nStage decoration 1 35,000.00 35,000.00\nSound system hire 1 12,000.00 12,000.00\nSubtotal 47,000.00\nGST 18% 8,460.00\nEstimated total ₹55,460.00\nThis is not a demand for payment. A tax invoice will follow once the booking is confirmed.\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_06.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Backwater Books (Sample)",
+   "invoice_number": "BB-7745",
+   "invoice_date": "2026-12-17",
+   "line_items": [
+    {
+     "description": "Notebook A4",
+     "quantity": 100,
+     "rate": 60,
+     "amount": 5400,
+     "discount_percent": 10
+    },
+    {
+     "description": "Marker box",
+     "quantity": 20,
+     "rate": 240,
+     "amount": 4080,
+     "discount_percent": 15
+    },
+    {
+     "description": "Account register",
+     "quantity": 25,
+     "rate": 180,
+     "amount": 3600,
+     "discount_percent": 20
+    }
+   ],
+   "subtotal": 13080,
+   "gst_rate": 12,
+   "gst_amount": 1569.6,
+   "total": 14649.6,
+   "currency": "INR"
+  },
+  "text": "Backwater Books (Sample)\nPalayam, Trivandrum\nGSTIN 32TEST00036Q1Z0\nInvoice # BB-7745\n17 Dec 2026\nBill to Amplify Demo Stores (Sample)\nTitle Qty MRP Disc % Net amount\nNotebook A4 100 60.00 10 5,400.00\nMarker box 20 240.00 15 4,080.00\nAccount register 25 180.00 20 3,600.00\nTaxable amount 13,080.00\nCGST 6% 784.80\nSGST 6% 784.80\nAmount payable ₹14,649.60\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "06 wrong discount",
+  "expected": [
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Backwater Books (Sample)",
+   "invoice_number": "x2",
+   "invoice_date": "2026-12-17",
+   "line_items": [
+    {
+     "description": "Notebook A4",
+     "quantity": 100,
+     "rate": 60,
+     "amount": 5400,
+     "discount_percent": 5
+    },
+    {
+     "description": "Marker box",
+     "quantity": 20,
+     "rate": 240,
+     "amount": 4080,
+     "discount_percent": 15
+    },
+    {
+     "description": "Account register",
+     "quantity": 25,
+     "rate": 180,
+     "amount": 3600,
+     "discount_percent": 20
+    }
+   ],
+   "subtotal": 13080,
+   "gst_rate": 12,
+   "gst_amount": 1569.6,
+   "total": 14649.6,
+   "currency": "INR"
+  },
+  "text": "Backwater Books (Sample)\nPalayam, Trivandrum\nGSTIN 32TEST00036Q1Z0\nInvoice # BB-7745\n17 Dec 2026\nBill to Amplify Demo Stores (Sample)\nTitle Qty MRP Disc % Net amount\nNotebook A4 100 60.00 10 5,400.00\nMarker box 20 240.00 15 4,080.00\nAccount register 25 180.00 20 3,600.00\nTaxable amount 13,080.00\nCGST 6% 784.80\nSGST 6% 784.80\nAmount payable ₹14,649.60\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_07.pdf",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "KAVERI TEXTILES (SAMPLE)",
+   "invoice_number": "KT-26-27-0418",
+   "invoice_date": "2026-12-15",
+   "line_items": [
+    {
+     "description": "Cotton bedsheet set",
+     "quantity": 120,
+     "rate": 850,
+     "amount": 102000
+    },
+    {
+     "description": "Pillow cover",
+     "quantity": 300,
+     "rate": 95,
+     "amount": 28500
+    },
+    {
+     "description": "Bath towel",
+     "quantity": 150,
+     "rate": 320,
+     "amount": 48000
+    }
+   ],
+   "subtotal": 178500,
+   "gst_rate": 5,
+   "gst_amount": 8925,
+   "total": 187425,
+   "currency": "INR"
+  },
+  "text": "DUPLICATE FOR TRANSPORTER\nKAVERI TEXTILES (SAMPLE)\n29TEST00031K1Z0 | Chickpet, Bengaluru\nInv. KT-26-27-0418 Dt. 15.12.2026 Ship to: Amplify Demo Stores (Sample)\nS.No Description Qty Rate Value\n1 Cotton bedsheet set 120 850.00 1,02,000.00\n2 Pillow cover 300 95.00 28,500.00\n3 Bath towel 150 320.00 48,000.00\nTotal before tax 1,78,500.00\nIGST 5% 8,925.00\nTotal after tax 1,87,425.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_08.pdf",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Parvat Tea Traders (Sample)",
+   "invoice_number": "PT-1190",
+   "invoice_date": "2026-12-09",
+   "line_items": [
+    {
+     "description": "Assam CTC tea 5 kg",
+     "quantity": 10,
+     "rate": 1400,
+     "amount": 14000
+    },
+    {
+     "description": "Darjeeling leaf tea 1 kg",
+     "quantity": 6,
+     "rate": 1850,
+     "amount": 11100
+    }
+   ],
+   "subtotal": 25100,
+   "gst_rate": 5,
+   "gst_amount": 1255,
+   "total": 26355,
+   "currency": "INR"
+  },
+  "text": "पवत चाय व् यापारी (नमूना)\nParvat Tea Traders (Sample)\nSiliguri, West Bengal. GSTIN 19TEST00038R1Z0\nकर बीजक / Tax Invoice\nबीजक संख् या / Invoice No.: PT-1190\nिदनांक / Date: 09.12.2026\nगाहक / Customer: Amplify Demo Stores (Sample)\nक्र. िववरण / Description माा / Qty दर / Rate रािश / Amount\n1 Assam CTC tea 5 kg 10 1,400.00 14,000.00\n2 Darjeeling leaf tea 1 kg 6 1,850.00 11,100.00\nउप योग / Subtotal 25,100.00\nIGST 5% 1,255.00\nकुल योग / Total ₹26,355.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_09.pdf",
+  "expected": [
+   "Foreign currency"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Palm Signage LLC (Sample)",
+   "invoice_number": "PS-2026-339",
+   "invoice_date": "2026-12-08",
+   "line_items": [
+    {
+     "description": "Roll-up banner",
+     "quantity": 5,
+     "rate": 180,
+     "amount": 900
+    },
+    {
+     "description": "Vinyl sticker",
+     "quantity": 40,
+     "rate": 12,
+     "amount": 480
+    }
+   ],
+   "subtotal": 1380,
+   "gst_rate": 5,
+   "gst_amount": 69,
+   "total": 1449,
+   "currency": "AED"
+  },
+  "text": "Palm Signage LLC (Sample)\nAl Quoz, Dubai, UAE. TRN 100TEST0039\nTAX INVOICE\nInvoice PS-2026-339\nIssue date 08 Dec 2026\nClient: Amplify Demo Stores (Sample)\nItem Qty Unit (AED) Total (AED)\nRoll-up banner 5 180.00 900.00\nVinyl sticker 40 12.00 480.00\nNet AED 1,380.00\nVAT 5% AED 69.00\nTotal due AED 1,449.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "fresh_10.pdf",
+  "expected": [
+   "GST mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Tech Corner Computers (Sample)",
+   "invoice_number": "#TC/3302",
+   "invoice_date": "2026-12-22",
+   "line_items": [
+    {
+     "description": "Wireless keyboard",
+     "quantity": 15,
+     "rate": 950,
+     "amount": 14250
+    },
+    {
+     "description": "Optical mouse",
+     "quantity": 15,
+     "rate": 450,
+     "amount": 6750
+    }
+   ],
+   "subtotal": 21000,
+   "gst_rate": 18,
+   "gst_amount": 2520,
+   "total": 23520,
+   "currency": "INR"
+  },
+  "text": "#TC/3302\nValue of goods 21,000.00\nCGST 9% 1,260.00\nSGST 9% 1,260.00\nPayable ₹23,520.00\nTech Corner Computers (Sample)\nThampanoor, Trivandrum. GSTIN 32TEST00040S1Z0\nTax invoice dated 22/12/2026 for Amplify Demo Stores (Sample)\n# Product Units Price Amount\n1 Wireless keyboard 15 950.00 14,250.00\n2 Optical mouse 15 450.00 6,750.00\nFictional sample data for workflow testing."
+ },
+ {
+  "name": "duplicate check: base",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "City Oven Bakery (Sample)",
+   "invoice_number": "D-1",
+   "invoice_date": "2026-12-01",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: no bracket",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "CITY OVEN BAKERY",
+   "invoice_number": "D-1",
+   "invoice_date": "2026-12-01",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: plus address",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "City Oven Bakery, Statue, Trivandrum",
+   "invoice_number": "D-1",
+   "invoice_date": "2026-12-01",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: other vendor same no",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Malabar Mart",
+   "invoice_number": "D-1",
+   "invoice_date": "2026-12-02",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: same vendor new no",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "City Oven Bakery (Sample)",
+   "invoice_number": "D-2",
+   "invoice_date": "2026-12-01",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: hindi A",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "पर्वत चाय व्यापारी",
+   "invoice_number": "7",
+   "invoice_date": "2026-12-01",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: hindi B same no",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "गंगा वस्त्र भंडार",
+   "invoice_number": "7",
+   "invoice_date": "2026-12-03",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "duplicate check: misspelt vendor",
+  "expected": [
+   "Duplicate"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Clty Oven Bakery",
+   "invoice_number": "D-1",
+   "invoice_date": "2026-12-01",
+   "line_items": [
+    {
+     "description": "x",
+     "quantity": 1,
+     "rate": 100,
+     "amount": 100
+    }
+   ],
+   "subtotal": 100,
+   "gst_rate": 0,
+   "gst_amount": 0,
+   "total": 100
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2990 subtotal 2990 discount 0",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD1",
+   "invoice_date": "2026-10-02",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2990,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2990 subtotal 2990 discount 1900",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD2",
+   "invoice_date": "2026-10-03",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2990,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 1900,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2990 subtotal 2533.9 discount 0",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD3",
+   "invoice_date": "2026-10-04",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2990 subtotal 2533.9 discount 1900",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD4",
+   "invoice_date": "2026-10-05",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 1900,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2533.9 subtotal 2990 discount 0",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD5",
+   "invoice_date": "2026-10-06",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2533.9,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2990,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2533.9 subtotal 2990 discount 1900",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD6",
+   "invoice_date": "2026-10-07",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2533.9,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2990,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 1900,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2533.9 subtotal 2533.9 discount 0",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD7",
+   "invoice_date": "2026-10-08",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2533.9,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: amount 2533.9 subtotal 2533.9 discount 1900",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD8",
+   "invoice_date": "2026-10-09",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2533.9,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 1900,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: flag not set, gross",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD9",
+   "invoice_date": "2026-10-10",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": false
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: fault: discount wrong",
+  "expected": [
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD10",
+   "invoice_date": "2026-10-11",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1500
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: fault: no discount read",
+  "expected": [
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD11",
+   "invoice_date": "2026-10-12",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 0
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: fault: total wrong",
+  "expected": [
+   "Line items mismatch",
+   "Total mismatch",
+   "GST mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD12",
+   "invoice_date": "2026-10-13",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 3190,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: fault: gst wrong",
+  "expected": [
+   "GST mismatch",
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD13",
+   "invoice_date": "2026-10-14",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2590,
+   "gst_rate": 18,
+   "gst_amount": 400,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: fault: rate off by 100",
+  "expected": [
+   "Line items mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD14",
+   "invoice_date": "2026-10-15",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4990,
+     "amount": 2990,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: fault: GST never added",
+  "expected": [
+   "GST mismatch"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD15",
+   "invoice_date": "2026-10-16",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 10000,
+     "amount": 10000,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 0
+    }
+   ],
+   "subtotal": 10000,
+   "gst_rate": 18,
+   "gst_amount": 1800,
+   "total": 10000,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": false
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: plain 18%",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD16",
+   "invoice_date": "2026-10-17",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 10000,
+     "amount": 10000,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 0
+    }
+   ],
+   "subtotal": 10000,
+   "gst_rate": 18,
+   "gst_amount": 1800,
+   "total": 11800,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": false
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: flat Rs discount, exclusive",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD17",
+   "invoice_date": "2026-10-18",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 10000,
+     "amount": 9500,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 500
+    }
+   ],
+   "subtotal": 9500,
+   "gst_rate": 18,
+   "gst_amount": 1710,
+   "total": 11210,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": false
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: flag wrongly set on plain",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RD18",
+   "invoice_date": "2026-10-19",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 10000,
+     "amount": 10000,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 0
+    }
+   ],
+   "subtotal": 10000,
+   "gst_rate": 18,
+   "gst_amount": 1800,
+   "total": 11800,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": true
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "name": "retail: net amount, flag missed",
+  "expected": [
+   "OK"
+  ],
+  "extracted": {
+   "document_type": "invoice",
+   "vendor": "Retail Demo Store (Sample)",
+   "invoice_number": "RDx",
+   "invoice_date": "2026-09-09",
+   "line_items": [
+    {
+     "description": "Sony",
+     "quantity": 1,
+     "rate": 4890,
+     "amount": 2533.9,
+     "gst_rate": 18,
+     "discount_percent": 0,
+     "discount_amount": 1900
+    }
+   ],
+   "subtotal": 2533.9,
+   "gst_rate": 18,
+   "gst_amount": 456.1,
+   "total": 2990,
+   "discount": 0,
+   "other_charges": 0,
+   "prices_include_tax": false
+  },
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ }
+]

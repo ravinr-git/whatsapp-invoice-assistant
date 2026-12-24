@@ -1,0 +1,209 @@
+{
+  "name": "Invoice Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_INBOX_FOLDER_ID"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ee2c81ed-8afb-4dca-a545-178b6dd5c58e",
+      "name": "Google Drive Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "295dc628-0276-4a43-9ed1-7361ad76aa90",
+              "leftValue": "={{ $json.mimeType }}",
+              "rightValue": "=application/pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4a6d8158-0137-4ab4-8c51-1b9250039504",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "246513f9-323c-4279-ab97-e20e4da82cd8",
+      "name": "Sort2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PROCESS_ONE_INVOICE_WORKFLOW_ID"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "2fa26a4b-3dea-40a1-8133-202b5fae1b42",
+      "name": "Call 'Process One Invoice'",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One WhatsApp message per batch, only if something needs attention\nconst files = $('Sort2').all().map(i => i.json);\nconst results = $input.all().map(i => i.json);\nconst errors = results.filter(r => !r.file_id);          // runs that crashed\nconst errText = e => {\n  const x = e?.error;\n  return String((typeof x === 'object' ? x?.message : x) || 'No result came back').replace(/\\s+/g, ' ').slice(0, 150);\n};\n\nconst flagged = [], failed = [];\nlet ok = 0;\nfor (const f of files) {\n  const r = results.find(x => x.file_id === f.id);\n  if (!r) failed.push({ name: f.name, reason: errText(errors.shift()), link: f.webViewLink });\n  else if (r.status === 'OK') ok++;\n  else flagged.push(r);\n}\nif (!flagged.length && !failed.length) return [];         // all fine, stay quiet\n\nconst MAX = 7;\nconst money = r => Number(r.total) ? `${r.currency || 'INR'} ${Number(r.total).toLocaleString('en-IN')}` : '';\nconst out = [`Invoice check: ${files.length} received, ${ok} OK, ${flagged.length + failed.length} need attention`];\n\nif (failed.length) {\n  out.push('', `NOT PROCESSED (${failed.length})`);\n  failed.slice(0, MAX).forEach((f, n) => out.push(`${n + 1}. ${f.name}`, `Error: ${f.reason}`, f.link || ''));\n  if (failed.length > MAX) out.push(`...and ${failed.length - MAX} more`);\n}\nif (flagged.length) {\n  out.push('', `NEEDS A LOOK (${flagged.length})`);\n  flagged.slice(0, MAX).forEach((r, n) => out.push(\n    `${n + 1}. ${r.file_name}: ${r.status}`,\n    [r.vendor, r.invoice_number, money(r)].filter(Boolean).join(', ') || 'No details could be read',\n    r.link || ''));\n  if (flagged.length > MAX) out.push(`...and ${flagged.length - MAX} more in the invoice log`);\n}\nreturn [{ json: { message: out.join('\\n').slice(0, 4000) } }];\n"
+      },
+      "id": "6142d1c8-769e-484f-b1e3-53dede2b1fa6",
+      "name": "Batch alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "YOUR_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "YOUR_WHATSAPP_NUMBER",
+        "textBody": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "id": "437a9fce-420f-4cda-8faf-35aee881fba0",
+      "name": "Send message",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        0
+      ],
+      "webhookId": "48b48775-44e7-4044-92ba-91e93589b755"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Sort2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort2": {
+      "main": [
+        [
+          {
+            "node": "Call 'Process One Invoice'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batch alert": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Process One Invoice'": {
+      "main": [
+        [
+          {
+            "node": "Batch alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

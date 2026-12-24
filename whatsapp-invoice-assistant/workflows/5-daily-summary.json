@@ -1,0 +1,118 @@
+{
+  "name": "Daily Summary",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 19
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a2c59224-7142-4caf-9e1a-a5f582fc111e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Invoices"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "eda8e833-1a32-4661-9b2e-b1e4275634da",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = DateTime.now().setZone('Asia/Kolkata').toFormat('yyyy-MM-dd');\nconst num = v => Number(String(v ?? '').replace(/[^0-9.-]/g, '')) || 0;\nconst rs = v => '₹' + num(v).toLocaleString('en-IN');\n\nconst rows = $input.all().map(i => i.json)\n  .filter(r => String(r.processed_on ?? '').startsWith(today));\nif (!rows.length) return [];   // nothing today, so no message\n\nconst passed = rows.filter(r => r.status === 'OK');\nconst flagged = rows.filter(r => r.status !== 'OK');\nconst sum = passed.reduce((s, r) => s + num(r.total), 0);\n\nconst list = (items, line) => items.slice(0, 15).map(line).join('\\n')\n  + (items.length > 15 ? `\\n...and ${items.length - 15} more in the log` : '');\n\nlet message = `📋 Invoice summary, ${today}\\nReceived: ${rows.length}`;\nmessage += `\\n\\n✅ Passed: ${passed.length} (${rs(sum)})`;\nif (passed.length) message += '\\n' + list(passed, r => `• ${r.vendor}, ${r.invoice_number}, ${rs(r.total)}`);\nmessage += `\\n\\n⚠️ Needs attention: ${flagged.length}`;\nif (flagged.length) message += '\\n' + list(flagged, r => `• ${r.vendor}, ${r.invoice_number || 'no number'}: ${r.status}`);\n\nreturn [{ json: { message } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1b6234f9-84f0-451e-bbd9-69ad1043118b",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "YOUR_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "YOUR_WHATSAPP_NUMBER",
+        "textBody": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "d3020260-3996-4ff4-b7d5-e1dd5d093767",
+      "name": "Send message",
+      "webhookId": "530bf2fc-d4b0-44d0-aa88-da42667c9df0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
